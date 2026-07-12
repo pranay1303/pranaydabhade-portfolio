@@ -188,6 +188,22 @@ const EXPERIENCES = [
     ],
     tech:['Ethereum','Solidity','Blockchain','DApp','Web3.js'], color:'#06B6D4',
   },
+  {
+  id: 4,
+  company: 'UEF EdTech Pvt. Ltd.',
+  role: 'Android Development Intern',
+  period: 'Jun 2022 – July 2022',
+  location: 'Remote',
+  type: 'Android Development',
+  highlights: [
+    'Developed Android applications using Java and Android Studio',
+    'Implemented user-friendly UI components following Material Design principles',
+    'Integrated application features and resolved bugs to improve performance',
+    'Collaborated with the development team and gained hands-on experience in the Android application development lifecycle',
+  ],
+  tech: ['Java', 'Android Studio', 'Android SDK', 'XML', 'Git'],
+  color: '#22C55E',
+},
 ];
 
 // ─── PROJECTS ─────────────────────────────────────────────────────────────────
@@ -290,7 +306,7 @@ const MILESTONES = [
     desc:'Holding key leadership positions in technical clubs, managing teams and delivering impactful results.' },
   { icon:'💼', title:'Professional Internships',       year:'2023–2026',    color:'#06B6D4',
     desc:'Completed internships at SkillCrunch Pvt. Ltd. and PELRC, gaining hands-on industry experience.' },
-  { icon:'🚀', title:'Freelance Projects Delivered',  year:'2023–Present', color:'#EF4444',
+  { icon:'🚀', title:'Freelance Projects Delivered',  year:'2025–Present', color:'#EF4444',
     desc:'Successfully delivered multiple freelance projects for real estate, hospitality, and tech businesses.' },
   { icon:'🎯', title:'Hackathon Participation',        year:'2022–2026', color:'#EC4899',
     desc:'Participated in multiple national-level hackathons, reaching finals with AI and web development solutions.' },
@@ -318,10 +334,22 @@ const STARS = Array.from({ length: 130 }, (_, i) => ({
 }));
 
 const FLOAT_ICONS = [
-  { label:'React',    e:'⚛️', c:'#61DAFB' }, { label:'Python',   e:'🐍', c:'#F7C830' },
-  { label:'Node.js',  e:'🟩', c:'#68A063' }, { label:'MongoDB',  e:'🍃', c:'#47A248' },
-  { label:'AWS',      e:'☁️', c:'#FF9900' }, { label:'Power BI', e:'📊', c:'#F2C811' },
-  { label:'GitHub',   e:'🐙', c:'#ffffff' }, { label:'Tailwind', e:'🌊', c:'#06B6D4' },
+  { label: 'React',         e: '⚛️', c: '#61DAFB' },
+  { label: 'Tailwind',          e: '🎨', c: '#1572B6' },
+  { label: 'JavaScript',    e: 'JS', c: '#F7DF1E' },
+  { label: 'MongoDB',       e: '🍃', c: '#47A248' },
+  { label: 'Python',        e: '🐍', c: '#3776AB' },
+  { label: 'Java',          e: '☕', c: '#F89820' },
+  { label: 'FastAPI',       e: '⚡', c: '#009688' },
+  { label: 'ML-DL-NLP',    e: 'AI', c: '#FF6F00' },
+  { label: 'MySQL',         e: '🛢', c: '#4479A1' },
+  { label: 'Supabase',      e: '⚡', c: '#3ECF8E' },
+  { label: 'AWS',           e: '☁', c: '#FF9900' },
+  { label: 'Google Cloud',  e: 'G',  c: '#4285F4' },
+  { label: 'GitHub',        e: '🐙', c: '#FFFFFF' },
+  { label: 'Postman',       e: '📮', c: '#FF6C37' },
+  { label: 'Power BI',      e: '📊', c: '#F2C811' },
+  { label: 'Docker',        e: '🐳', c: '#2496ED' },
 ];
 
 // ─── UTILITIES ────────────────────────────────────────────────────────────────
@@ -561,12 +589,30 @@ function HeroSection() {
     return () => clearTimeout(t);
   }, [cIdx, del, tIdx]);
 
-  const iconPos = FLOAT_ICONS.map((icon,i) => {
-    const a = (i/FLOAT_ICONS.length)*2*Math.PI-Math.PI/2;
-    const r = i%2===0 ? 185 : 228;
-    return { ...icon, x:Math.cos(a)*r, y:Math.sin(a)*r };
-  });
+  const INNER_RADIUS = 220;
+const OUTER_RADIUS = 280;
 
+const iconPos = FLOAT_ICONS.map((icon, i) => {
+  const angle =
+    (i / FLOAT_ICONS.length) * 2 * Math.PI - Math.PI / 2;
+
+  const inner = i % 2 === 0;
+  let radius = inner ? INNER_RADIUS : OUTER_RADIUS;
+
+  // Smooth expansion near the top (-90°)
+  const topBoost = Math.pow(Math.max(0, -Math.sin(angle)), 2) * 22;
+  radius += topBoost;
+
+  let x = Math.cos(angle) * radius;
+  let y = Math.sin(angle) * radius;
+
+  // Compress only the bottom half
+  if (y > 0) {
+    y *= 0.82;
+  }
+
+  return { ...icon, x, y };
+});
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-12 overflow-hidden">
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
@@ -618,10 +664,20 @@ function HeroSection() {
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity:0, scale:.85 }} animate={{ opacity:1, scale:1 }}
-          transition={{ duration:.9, delay:.3, ease:[.34,1.56,.64,1] }}
-          className="relative flex items-center justify-center z-10">
-          <div className="relative" style={{ width:420, height:420 }}>
+        <motion.div
+  initial={{ opacity:0, scale:.85 }}
+  animate={{ opacity:1, scale:1 }}
+  transition={{ duration:.9, delay:.3, ease:[.34,1.56,.64,1] }}
+  className="relative flex items-center justify-center z-10 mt-8"
+>
+          <div
+  className="relative"
+  style={{
+    width: 420,
+    height: 420,
+    transform: "translateY(8px)",
+  }}
+>
             {[180,222,264].map((r,i) => (
               <div key={i} className="orbit-ring" style={{ width:r*2, height:r*2, opacity:.12+i*.04 }}/>
             ))}
@@ -1189,8 +1245,53 @@ function ContactSection() {
   const [form, setForm] = useState({ name:'', email:'', phone:'', subject:'', message:'' });
   const [sent, setSent] = useState(false);
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault(); setSent(true); setTimeout(()=>setSent(false),4000);
-  };
+  e.preventDefault();
+
+  const message = `*--- New Portfolio Contact ---*
+
+► *Name:*
+${form.name}
+
+► *Email:*
+${form.email}
+
+► *Phone:*
+${form.phone || "Not Provided"}
+
+► *Subject:*
+${form.subject}
+
+► *Message:*
+${form.message}
+
+━━━━━━━━━━━━━━
+Sent from Pranay Dabhade Portfolio Website
+━━━━━━━━━━━━━━`;
+
+  const whatsappURL = `https://wa.me/918605957962?text=${encodeURIComponent(
+    message
+  )}`;
+
+  // Show success
+  setSent(true);
+
+  // Open WhatsApp
+  window.open(whatsappURL, "_blank");
+
+  // Reset form
+  setForm({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+
+  // Hide success text
+  setTimeout(() => {
+    setSent(false);
+  }, 4000);
+};
   const inp = "w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/40 transition-all bg-white/5 border border-white/8 focus:border-blue-500/35";
   return (
     <section id="contact" className="relative z-10 py-24 px-6 md:px-12">
@@ -1215,7 +1316,17 @@ function ContactSection() {
                 value={form.message} onChange={e=>setForm(f=>({...f,message:e.target.value}))} required />
               <motion.button type="submit" whileHover={{ scale:1.03, boxShadow:'0 0 30px rgba(59,130,246,0.4)' }} whileTap={{ scale:.97 }}
                 className="w-full py-4 rounded-xl font-semibold text-white gbg-anim flex items-center justify-center gap-2 text-base">
-                {sent ? <><CheckCircle size={18}/> Message Sent!</> : <><Send size={18}/> Send Message</>}
+                {sent ? (
+  <>
+    <CheckCircle size={18} className="text-green-300" />
+    Redirecting to WhatsApp...
+  </>
+) : (
+  <>
+    <Send size={18} />
+    Send via WhatsApp
+  </>
+)}
               </motion.button>
             </form>
           </motion.div>
@@ -1225,10 +1336,8 @@ function ContactSection() {
             {[
               { icon:Phone,        label:'Phone',     val:'+91 8605957962',              href:'tel:+918605957962',                            color:'#10B981' },
               { icon:Mail,         label:'Email',     val:'pranayd603@gmail.com',        href:'mailto:pranayd603@gmail.com',                  color:'#3B82F6' },
-              { icon:MessageSquare,label:'WhatsApp',  val:'Chat on WhatsApp',            href:'https://wa.me/918605957962',                   color:'#25D366' },
               { icon:Linkedin,     label:'LinkedIn',  val:'in/pranaydabhade',            href:'https://www.linkedin.com/in/pranaydabhade',    color:'#0077B5' },
               { icon:Github,       label:'GitHub',    val:'github.com/pranayd603',       href:'https://github.com/pranayd603',                color:'#ffffff' },
-              { icon:Instagram,    label:'Instagram', val:'Instagram Profile',           href:'#',                                           color:'#E1306C' },
               { icon:MapPin,       label:'Location',  val:'Navi Mumbai, Maharashtra',    href:'https://maps.google.com/?q=Navi+Mumbai',       color:'#EF4444' },
             ].map(({ icon:Icon,label,val,href,color }) => (
               <motion.a key={label} href={href} target={href.startsWith('http')?'_blank':'_self'} rel="noopener noreferrer"
@@ -1263,13 +1372,10 @@ function ContactSection() {
 function FloatingDock() {
   const links = [
     { icon:Phone,        href:'tel:+918605957962',                         tooltip:'Call',      color:'#10B981', bg:'#10B98118' },
-    { icon:MessageSquare,href:'https://wa.me/918605957962',                tooltip:'WhatsApp',  color:'#25D366', bg:'#25D36618' },
     { icon:Mail,         href:'mailto:pranayd603@gmail.com',               tooltip:'Email',     color:'#3B82F6', bg:'#3B82F618' },
     { icon:Linkedin,     href:'https://www.linkedin.com/in/pranaydabhade', tooltip:'LinkedIn',  color:'#0077B5', bg:'#0077B518' },
     { icon:Github,       href:'https://github.com/pranayd603',             tooltip:'GitHub',    color:'#ffffff', bg:'rgba(255,255,255,0.08)' },
-    { icon:Instagram,    href:'#',                                         tooltip:'Instagram', color:'#E1306C', bg:'#E1306C18' },
     { icon:Download,     href:'#',                                         tooltip:'Resume',    color:'#8B5CF6', bg:'#8B5CF618' },
-    { icon:MapPin,       href:'https://maps.google.com/?q=Navi+Mumbai',    tooltip:'Maps',      color:'#EF4444', bg:'#EF444418' },
   ];
   return (
     <div className="fixed bottom-6 right-5 z-40 flex flex-col gap-2.5">
